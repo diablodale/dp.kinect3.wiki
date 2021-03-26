@@ -2,13 +2,12 @@
 
 dp.kinect3 is a plugin for the [Cycling '74 Max](https://cycling74.com/) development environment to use your [Microsoft Azure Kinect](https://azure.microsoft.com/en-us/services/kinect-dk/) sensor (the 3rd generation Kinect) on your Windows PC.
 
-### Setup Overview
+### Overview
 
-The Azure Kinect sensor does not have a shared driver/runtime
-that all applications use. Instead, all files are separate and
-installed with applications like dp.kinect3.
+The Azure Kinect sensor does not have a shared driver/runtime that all applications use. Instead,
+all files are separate and installed with applications like dp.kinect3. This will _greatly_ increase
+the size of the dp.kinect3 download.
 
-This will increase the size of the dp.kinect3 download.  
 I split the download into two groups:
 
 * dp.kinect3 files that I create and test. All features
@@ -20,14 +19,19 @@ I split the download into two groups:
   This download is ~430 MB. I defer to Microsoft to
   (re)distribute its own files.
 
-### dp.kinect3
+### Hardware Requirements #
 
-1. Verify [Microsoft's system requirements](https://docs.microsoft.com/en-us/azure/kinect-dk/system-requirements)
-2. Install [Cycling'74 Max](https://cycling74.com/downloads/) version 6 or newer (64-bit)
-3. Download dp.kinect3 from <https://hidale.com/shop/dp-kinect3/>
-4. [Decompress](https://support.microsoft.com/en-us/help/14200/windows-compress-uncompress-zip-files)
+* [Cycling74 Max requirements](https://cycling74.com/products/max)
+* [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/azure/kinect-dk/system-requirements)
+* Windows 10 April 2018 (Version 1803, OS Build 17134) release (64-bit) or newer
+
+### Setup Guide
+
+1. Install [Cycling'74 Max](https://cycling74.com/downloads/) version 6 or newer (64-bit)
+2. Download dp.kinect3 from <https://hidale.com/shop/dp-kinect3/>
+3. [Decompress](https://support.microsoft.com/en-us/help/14200/windows-compress-uncompress-zip-files)
    all the files in this download into an empty directory for dp.kinect3
-5. Next, you must register dp.kinect3
+4. Next, you must register dp.kinect3
 
 ### Register
 

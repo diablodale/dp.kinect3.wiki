@@ -27,7 +27,7 @@ I split the download into two groups:
 
 ### Setup Guide
 
-1. Install [Cycling'74 Max](https://cycling74.com/downloads/) version 6 or newer (64-bit)
+1. Install [Cycling'74 Max](https://cycling74.com/downloads/) version 6.1.9 or newer (64-bit)
 2. Download dp.kinect3 from <https://hidale.com/shop/dp-kinect3/>
 3. [Decompress](https://support.microsoft.com/en-us/help/14200/windows-compress-uncompress-zip-files)
    all the files in this download into an empty directory for dp.kinect3
@@ -35,15 +35,15 @@ I split the download into two groups:
 
 ### Register
 
-1. Your *dp.kinect2* license enables you access to this private release.
-   Please visit <https://hidale.com/shop/dp-kinect2/>
-   if you do not yet have a license.
+1. You can try dp.kinect3 with my usual two week free trial.
+   If you want to use it after trying it, please visit
+   <https://hidale.com/shop/dp-kinect3/> to purchase a license.
 2. Open `example.maxpat` patch included in the dp.kinect3 download
 3. Double-click on the top-left `(p register)` subpatch
 4. Type your registration name in the field beside the register button.
    Your registration name is usually not your email address.
 5. Click the register button and use the dialog box that appears to select
-   your *dp.kinect2* registration key (.dpreg file)
+   your dp.kinect3 registration key (.dpreg file)
 6. You will see a successful registration in the Max console window
 
 ### Body Tracking
@@ -51,7 +51,7 @@ I split the download into two groups:
 Follow these three steps if you want body tracking.
 
 1. Download and install Microsoft's
-   [Body Tracking SDK 1.0.1](https://www.microsoft.com/en-us/download/details.aspx?id=100942). Note the install directory; often `"C:\Program Files\Azure Kinect Body Tracking SDK"`
+   [Body Tracking SDK 1.1.0](https://docs.microsoft.com/en-us/azure/kinect-dk/body-sdk-download). Note the install directory; often `"C:\Program Files\Azure Kinect Body Tracking SDK"`
 2. Navigate into the SDK install directory, then the `tools` subdirectory,
    e.g. `"C:\Program Files\Azure Kinect Body Tracking SDK\tools"`
 3. Copy these seven files from `tools` to
@@ -68,8 +68,9 @@ Follow these three steps if you want body tracking.
 
 ### Documentation
 
-The dp.kinect2 documentation and tutorials should be used during this
-private release. Many patches and examples will work by changing the object
+The dp.kinect2 [documentation](https://github.com/diablodale/dp.kinect2/wiki) and
+tutorials can use used while I update the documentation dp.kinect3 specifics.
+Many patches and examples will work by changing the object
 in the patch from (dp.kinect2) to (dp.kinect3).
 
 <https://github.com/diablodale/dp.kinect2/wiki> has this reference

@@ -36,7 +36,7 @@ the downloads into two groups:
 2. Open the example patch or help file included within the dp.kinect3 download.
 3. Click the top-left `Register` tab.
 4. Type your registration name in the field beside the register button. You
-   received your registration name in an email from my store. Your registration
+   received your registration name in an email from my store. Hint: your registration
    name is usually not your email address.
 5. Click the register button and use the dialog box that appears to select
    your dp.kinect3 registration key (.dpreg file)
@@ -51,15 +51,37 @@ Follow these three steps if you want the body tracking feature.
    Note the install directory; often `"C:\Program Files\Azure Kinect Body Tracking SDK"`
 2. Navigate into the SDK install directory, then the `tools` subdirectory,
    e.g. `"C:\Program Files\Azure Kinect Body Tracking SDK\tools"`
-3. Copy these seven files from `tools` to your dp.kinect3 directory
+3. Copy these seven required files from `tools` to your dp.kinect3 directory
    ```
    k4abt.dll
+   cudart64_110.dll
+   cufft64_10.dll
+   cublas64_11.dll
+   cublasLt64_11.dll
+   cudnn64_8.dll
    onnxruntime.dll
-   dnn_model_2_0.onnx
-   cudart64_100.dll
-   cublas64_100.dll
-   cudnn64_7.dll
-   vcomp140.dll
+   onnxruntime_providers_shared.dll
+   directml.dll
+   dnn_model_2_0_lite_op11.onnx
+   ```
+4. Optional. Copy the slightly more accurate `dnn_model_2_0_op11.onnx` model file
+   from `tools` to the dp.kinect3 directory
+5. Optional. Copy these CUDA files from `tools` to the dp.kinect3 directory
+   ```
+   cudnn_cnn_infer64_8.dll
+   cudnn_ops_infer64_8.dll
+   ```
+6. Optional. Copy these Tensor Runtime files from `tools` to the dp.kinect3 directory.
+   Microsoft acknowledges a memory leak in these <https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/1576>
+   ```
+   cudnn_cnn_infer64_8.dll
+   cudnn_ops_infer64_8.dll
+   onnxruntime_providers_tensorrt.dll
+   nvrtc64_111_0.dll
+   nvrtc-builtins64_111.dll
+   nvinfer.dll
+   nvinfer_plugin.dll
+   myelin64_1.dll
    ```
 
 ### Advanced GPU and Computing Setup
@@ -72,6 +94,45 @@ dp.kinect3 has three settings for compute and GPU devices
 
 I recommend you experiment to discover which settings meet your needs for hardware, latency, and throughput.
 You can have significant performance improvements!
+
+##### OpenCL computation
+
+Some image processing may be done on your GPU or accelerator if your device and drivers
+support OpenCL v1.2. Your peformance may be better or worse; depends on specific
+hardware and image processing you choose.
+
+The default is off; do not use OpenCL. You can enable `@opencl 1` or disable `@opencl 0`.
+dp.kinect3 will use your default OpenCL device when you enable OpenCL.
+
+* View your default OpenCL device at the `@opencl` attribute; e..g with an (attrui) or
+  the Max Inspector and look at the description at index 1. All compatible OpenCL devices
+  are listed.
+* You can change the `@opencl 1` default by setting the `OPENCV_OPENCL_DEVICE`
+  environment variable in Windows
+  <https://github.com/opencv/opencv/wiki/OpenCL-optimizations#opencv-opencl-configuration-options>
+  ```
+  <Platform>:<CPU|GPU|ACCELERATOR|nothing=GPU/CPU>:<DeviceName or ID>
+
+  Examples:
+      Intel:GPU:
+      :GPU:1
+      AMD::Tahiti
+      Intel:CPU:
+      NVIDIA:GPU:0
+  ```
+
+##### NVIDIA color decoder
+
+The ZIP download contains four files for the NVIDIA color decoder. When you do
+not have an NVIDIA gpu or do not use the NVIDIA color decoder `@decodercolor nvidia`
+then you can remove these files. It is your choice.
+
+```
+nppc64_10.dll
+nppicc64_10.dll
+nppidei64_10.dll
+nvjpeg64_10.dll
+```
 
 ### Documentation
 

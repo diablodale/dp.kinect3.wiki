@@ -88,20 +88,20 @@ Follow these three steps if you want the body tracking feature.
 
 dp.kinect3 has three settings for compute and GPU devices
 
+* `@opencl` for all matrix processing -- default is CPU
 * `@skelcompute` for body tracking neural net -- default is primary GPU
 * `@decodercolor` for color camera decoding -- default is CPU
-* `@opencl` for all matrix processing -- default is CPU
 
-I recommend you experiment to discover which settings meet your needs for hardware, latency, and throughput.
-You can have significant performance improvements!
+I recommend you experiment to discover which settings meet your needs for hardware,
+latency, and throughput. You can have significant performance improvements! 🙂
 
 ##### OpenCL computation
 
 Some image processing may be done on your GPU or accelerator if your device and drivers
 support OpenCL v1.2. Your peformance may be better or worse; depends on specific
-hardware and image processing you choose.
+hardware and image processing you choose. In my experience, integrated GPUs often perform well.
 
-The default is off; do not use OpenCL. You can enable `@opencl 1` or disable `@opencl 0`.
+OpenCL is disabled by default. You can enable `@opencl 1` or disable `@opencl 0`.
 dp.kinect3 will use your default OpenCL device when you enable OpenCL.
 
 * View your default OpenCL device at the `@opencl` attribute; e..g with an (attrui) or
@@ -120,6 +120,41 @@ dp.kinect3 will use your default OpenCL device when you enable OpenCL.
       Intel:CPU:
       NVIDIA:GPU:0
   ```
+
+##### Body Tracking
+
+`@skelcompute` supports two arguments: compute type and device index.
+The default is `directml` and device index `0`.
+
+```
+@skelcompute directml       <-- DirectML with the first gpu that is DirectML capable
+@skelcompute directml 0     <-- DirectML with the first gpu that is DirectML capable
+@skelcompute directml 1     <-- DirectML with the second gpu that is DirectML capable
+@skelcompute cuda           <-- CUDA with the first NVIDIA gpu
+@skelcompute tensor         <-- TensorRT with the first NVIDIA gpu
+@skelcompute tensor_fp16    <-- TensorRT with the first NVIDIA gpu, 16-bit floating point
+```
+
+I recommend testing all compute types: directml, cuda, tensor, etc.
+
+NVIDIA gpus often perform better with TensorRT when compared to CUDA. Please
+note the following
+
+* TensorRT body tracking with `tensor` and `tensor_fp16` has a slow memory leak due
+  to a Microsoft bug <https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/1576>.
+  Every 45 minutes: approximately 1GB is consumed, 1-2 fps slower, and a matching lag.
+  The other body tracking `@skelcompute` choices `cpu`, `cuda`, and `directml`
+  do not have this memory leak.
+* `@skelcompute tensor_fp16` will use the Tensor Runtime and optimize the chosen body tracking model
+  with 16-bit floating point calculations. It is slightly less accurate and uses less resources.
+* TensorRT choices will have a **very long** first-time startup. For example, it is almost 5 minutes on
+  my laptop with a RTX2070-Super gpu when I choose `tensor_fp16`. Later startups are only a few seconds.
+* TensorRT caches the first-time startup optimizations at `%TEMP%\dp.kinect3\tensor.cache`.
+  You or Windows can delete these cache folders. TensorRT will re-create a cache
+  on the next startup.
+* Each TensorRT cache folder is dependent on your Body Tracking DLLs, the body tracking model,
+  the gpu, and fp16 optimization. If you change any of those, a new cache folder will be created and
+  new optimizations cached. These cache folders can grow to be hundreds of megabytes.
 
 ##### NVIDIA color decoder
 

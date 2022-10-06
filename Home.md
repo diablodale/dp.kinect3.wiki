@@ -77,6 +77,7 @@ For CUDA or TensorRT follow these steps
    ```
    onnxruntime_providers_shared.dll
    onnxruntime_providers_cuda.dll
+   zlibwapi.dll
    ```
 3. Download NVIDIA CUDA v11.4.4 for Windows x64. Typical filename `cuda_11.4.4_472.50_windows`
 4. Copy these CUDA files from `bin` folder to the dp.kinect3 directory
@@ -112,6 +113,7 @@ For TensorRT, first follow the CUDA steps above. Then follow these steps
    ```
    nvinfer.dll
    nvinfer_plugin.dll
+   nvinfer_builder_resource.dll
    ```
 
 ### Advanced Computing Setup

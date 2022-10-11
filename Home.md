@@ -88,7 +88,7 @@ For CUDA or TensorRT follow these steps
    cublasLt64_11.dll
    ```
 5. Download NVIDIA cuDnn v8.4.1.50 for CUDA 11.4-11.6 for Windows x64. Typical filename `cudnn-windows-x86_64-8.4.1.50_cuda11.6`
-6. Copy these cuDNN files from `tools` to the dp.kinect3 directory
+6. Copy these cuDNN files from `bin` to the dp.kinect3 directory
    ```
    cudnn64_8.dll
    cudnn_cnn_infer64_8.dll

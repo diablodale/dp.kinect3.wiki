@@ -237,7 +237,6 @@ these steps:
 
 ### Documentation
 
-Please use the dp.kinect2 [documentation and tutorials](https://github.com/diablodale/dp.kinect2/wiki)
-while I update them for dp.kinect3. Most of the technical use and data formats are the same.
+<https://docs.hidale.com> has the new features. Some features are still being migrated from the good [dp.kinect2 documentation](https://github.com/diablodale/dp.kinect2/wiki#reference-documentation). Please use both until the migration is complete.
 
 Existing patches may work with only a change of the object name to (dp.kinect3).
